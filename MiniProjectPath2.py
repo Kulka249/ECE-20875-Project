@@ -28,6 +28,10 @@ print('\nQUESTION 1')
 
 best_error = float('inf')
 
+plt.figure()
+
+colours = ['#A78BFA', '#FFB580', '#72D6A0', '#F48FA7']
+
 # finding the combination of three bridges with the lowest error
 for skipped in bridges:
 
@@ -55,8 +59,24 @@ for skipped in bridges:
         best_error = rmse
         best_bridges = selected
 
+    plt.scatter(ytest, pred, color=colours[bridges.index(skipped)], label='Without ' + skipped, alpha=0.65)
+
 print('\nBest bridges:', best_bridges)
 print('Lowest RMSE:', best_error)
+
+# plotting the actual and predicted traffic for each bridge combination
+minimum = ytest.min()
+maximum = ytest.max()
+
+plt.plot([minimum, maximum], [minimum, maximum], '--', color='#555555', label='Perfect prediction')
+
+plt.xlabel('Actual bicycle count')
+plt.ylabel('Predicted bicycle count')
+plt.title('Actual vs Predicted Traffic for Bridge Combinations')
+plt.legend()
+
+plt.tight_layout()
+plt.savefig('bridge_prediction.png')
 
 # Question 2
 
@@ -102,7 +122,7 @@ plt.ylabel('Predicted bicycle count')
 plt.title('Actual vs Predicted Bicycle Traffic')
 
 plt.tight_layout()
-plt.savefig('weather_pred.png')
+plt.savefig('weather_prediction.png')
 
 
 # Question 3
